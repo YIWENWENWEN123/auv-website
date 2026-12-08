@@ -954,6 +954,7 @@ html[lang="en"] .vbs-functions li {
   .footer-inner small { font-size: 13px; line-height: 1.7; }
 }
 </style>
+<link rel="stylesheet" href="assets/field-trials.css">
 </head>
 <body>
   <div class="scroll-progress" data-scroll-progress></div>
@@ -972,6 +973,7 @@ html[lang="en"] .vbs-functions li {
       <a href="#autonomy">Autonomy</a>
       <a href="#acoustics">Acoustics</a>
       <a href="#matrix">DeepMatrix</a>
+      <a href="#field-trials">Field Trials</a>
       <a href="#argonaut">ARGONAUT</a>
       <a class="language-link" href="AUV_Introduce_CN.html">中文</a>
     </nav>
@@ -1115,9 +1117,39 @@ html[lang="en"] .vbs-functions li {
       </div>
     </section>
 
+    <section class="section trials-section" id="field-trials" aria-labelledby="trials-title">
+      <div class="page-width">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> 05 / FIELD TRIALS</p>
+          <h2 id="trials-title">AUV <em>Field Trials</em></h2>
+          <p>On-site footage and photographs of the SEALIEN AUV during field testing.</p>
+        </div>
+        <div class="trials-scene">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/field-trials/trial-poster.jpg" aria-label="SEALIEN AUV field test footage">
+            <source src="assets/field-trials/trial-film.mp4" type="video/mp4">
+          </video>
+          <p class="trials-film-caption"><span>SEALIEN / FIELD FOOTAGE</span><strong>SEALIEN AUV in the field</strong></p>
+        </div>
+        <div class="trials-gallery">
+          <figure class="trials-photo">
+            <a href="assets/field-trials/vehicle-hardware.jpg" target="_blank" rel="noopener" aria-label="View photograph: Vehicle hardware">
+              <img src="assets/field-trials/vehicle-hardware.jpg" alt="SEALIEN AUV on support stands indoors" width="2000" height="1333" loading="lazy" decoding="async">
+            </a>
+            <figcaption><span>01 /</span> Vehicle hardware</figcaption>
+          </figure>
+          <figure class="trials-photo">
+            <a href="assets/field-trials/trial-poster.jpg" target="_blank" rel="noopener" aria-label="View photograph: Surface run">
+              <img src="assets/field-trials/trial-poster.jpg" alt="Overhead view of the SEALIEN AUV moving across the water with a visible wake" width="1920" height="1080" loading="lazy" decoding="async">
+            </a>
+            <figcaption><span>02 /</span> Surface run</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section id="argonaut" aria-labelledby="arg-title">
   <div class="arg-stage">
-    <p class="eyebrow"><span class="eyebrow-line"></span> 05 / NEXT-GENERATION PLATFORM</p>
+    <p class="eyebrow"><span class="eyebrow-line"></span> 06 / NEXT-GENERATION PLATFORM</p>
     <h2 id="arg-title">Next-generation ARGONAUT</h2>
     <div class="arg-grid">
       <ul class="arg-list"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q7 5 22 12Q8 19 2 12Z"/></svg><span>Streamlined hull</span></li>
@@ -1205,7 +1237,7 @@ html[lang="en"] .vbs-functions li {
         navLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === id));
       });
     }, { rootMargin: "-35% 0px -55% 0px" });
-    ["engineering","autonomy","acoustics","matrix","argonaut"].forEach((id) => {
+    ["engineering","autonomy","acoustics","matrix","field-trials","argonaut"].forEach((id) => {
       const section = document.getElementById(id);
       if (section) sectionObserver.observe(section);
     });

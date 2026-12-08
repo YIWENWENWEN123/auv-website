@@ -953,6 +953,7 @@ html[lang="zh-CN"] .hero h1 span {
   .footer-inner small { font-size: 13px; line-height: 1.7; }
 }
 </style>
+<link rel="stylesheet" href="assets/field-trials.css">
 </head>
 <body>
   <div class="scroll-progress" data-scroll-progress></div>
@@ -971,6 +972,7 @@ html[lang="zh-CN"] .hero h1 span {
       <a href="#autonomy">自主航行</a>
       <a href="#acoustics">通探一体</a>
       <a href="#matrix">DeepMatrix</a>
+      <a href="#field-trials">实测展示</a>
       <a href="#argonaut">下一代构型</a>
       <a class="language-link" href="AUV_Introduce_EN.html">EN</a>
     </nav>
@@ -1114,9 +1116,39 @@ html[lang="zh-CN"] .hero h1 span {
       </div>
     </section>
 
+    <section class="section trials-section" id="field-trials" aria-labelledby="trials-title">
+      <div class="page-width">
+        <div class="section-heading reveal">
+          <p class="eyebrow"><span class="eyebrow-line"></span> 05 / FIELD TRIALS</p>
+          <h2 id="trials-title">AUV <em>实测记录</em></h2>
+          <p>通过现场影像与实拍照片，记录 SEALIEN AUV 的实际测试过程。</p>
+        </div>
+        <div class="trials-scene">
+          <video autoplay muted loop playsinline preload="metadata" poster="assets/field-trials/trial-poster.jpg" aria-label="SEALIEN AUV 实际测试影像">
+            <source src="assets/field-trials/trial-film.mp4" type="video/mp4">
+          </video>
+          <p class="trials-film-caption"><span>SEALIEN / FIELD FOOTAGE</span><strong>SEALIEN AUV 实测现场</strong></p>
+        </div>
+        <div class="trials-gallery">
+          <figure class="trials-photo">
+            <a href="assets/field-trials/vehicle-hardware.jpg" target="_blank" rel="noopener" aria-label="查看照片: 整机实物">
+              <img src="assets/field-trials/vehicle-hardware.jpg" alt="室内支架上的 SEALIEN AUV 整机" width="2000" height="1333" loading="lazy" decoding="async">
+            </a>
+            <figcaption><span>01 /</span> 整机实物</figcaption>
+          </figure>
+          <figure class="trials-photo">
+            <a href="assets/field-trials/trial-poster.jpg" target="_blank" rel="noopener" aria-label="查看照片: 水面航行">
+              <img src="assets/field-trials/trial-poster.jpg" alt="俯视水面航行中的 SEALIEN AUV 及其尾迹" width="1920" height="1080" loading="lazy" decoding="async">
+            </a>
+            <figcaption><span>02 /</span> 水面航行</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <section id="argonaut" aria-labelledby="arg-title">
   <div class="arg-stage">
-    <p class="eyebrow"><span class="eyebrow-line"></span> 05 / NEXT-GENERATION PLATFORM</p>
+    <p class="eyebrow"><span class="eyebrow-line"></span> 06 / NEXT-GENERATION PLATFORM</p>
     <h2 id="arg-title">下一代 ARGONAUT 构型</h2>
     <div class="arg-grid">
       <ul class="arg-list"><li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q7 5 22 12Q8 19 2 12Z"/></svg><span>流线型艇体</span></li>
@@ -1204,7 +1236,7 @@ html[lang="zh-CN"] .hero h1 span {
         navLinks.forEach((link) => link.classList.toggle("is-active", link.getAttribute("href") === id));
       });
     }, { rootMargin: "-35% 0px -55% 0px" });
-    ["auv-platform","engineering","autonomy","acoustics","matrix","argonaut"].forEach((id) => {
+    ["auv-platform","engineering","autonomy","acoustics","matrix","field-trials","argonaut"].forEach((id) => {
       const section = document.getElementById(id);
       if (section) sectionObserver.observe(section);
     });
