@@ -955,6 +955,8 @@ html[lang="en"] .vbs-functions li {
 }
 </style>
 <link rel="stylesheet" href="assets/field-trials.css">
+<link rel="stylesheet" href="assets/acoustic-lab.css">
+<script defer src="assets/acoustic-lab.js"></script>
 </head>
 <body>
   <div class="scroll-progress" data-scroll-progress></div>
@@ -1060,7 +1062,8 @@ html[lang="en"] .vbs-functions li {
   </div>
 </section>
 
-    <section class="section acoustic-section" id="acoustics"><video class="acoustic-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/acoustic-cooperation.mp4" type="video/mp4"></video>
+    <section class="section acoustic-section" id="acoustics">
+  <div class="acoustic-intro"><video class="acoustic-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/acoustic-cooperation.mp4" type="video/mp4"></video>
   <div class="page-width">
     <div class="section-heading reveal">
       <p class="eyebrow"><span class="eyebrow-line"></span> 03 / UNDERWATER ACOUSTICS</p>
@@ -1076,13 +1079,112 @@ html[lang="en"] .vbs-functions li {
         <div class="acoustic-status"><span class="status-dot"></span><div><b>Positioning algorithm</b><small>Under evaluation and refinement</small></div></div>
       </aside>
     </div>
+    <a class="button button-primary lab-launch" href="#acoustic-lab">Explore the three protocols <span aria-hidden="true">↓</span></a>
     <div class="acoustic-workflow reveal" aria-label="Operational sequence">
       <div><small>01</small><strong>Link setup</strong><span>Establish a reliable underwater link</span></div><i aria-hidden="true">→</i>
       <div><small>02</small><strong>Data exchange</strong><span>Share mission data across vehicles</span></div><i aria-hidden="true">→</i>
       <div><small>03</small><strong>Cooperative positioning</strong><span>Fuse sensor data to estimate relative positions</span></div><i aria-hidden="true">→</i>
       <div><small>04</small><strong>Fleet coordination</strong><span>Coordinate AUVs during joint missions</span></div>
     </div>
-  </div></section>
+  </div>
+  </div>
+  <article id="acoustic-lab" aria-labelledby="lab-title">
+    <div class="page-width">
+      <div class="lab-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> Interactive demonstration</p>
+          <h3 id="lab-title">Acoustic link trials</h3></div>
+        <div class="lab-tabs" role="tablist" aria-label="Acoustic protocols">
+          <button id="lab-t1" role="tab" aria-selected="true" aria-controls="lab-p1"><small>01</small> Ranging</button>
+          <button id="lab-t2" role="tab" aria-selected="false" aria-controls="lab-p2" tabindex="-1"><small>02</small> Data</button>
+          <button id="lab-t3" role="tab" aria-selected="false" aria-controls="lab-p3" tabindex="-1"><small>03</small> Video</button>
+        </div>
+      </div>
+      <div class="lab-console">
+        <div class="lab-stage">
+          <div id="lab-pool">
+            <div class="lab-line">
+              <div class="lab-preset" role="group" aria-label="Receiver depth in the model">
+                <button data-depth="0.6" aria-pressed="false">Equal depth</button>
+                <button data-depth="1" aria-pressed="true">Split depth</button>
+              </div>
+              <label class="lab-order">Reflections
+                <select aria-label="Maximum reflections per ray">
+                  <option value="0">Direct only</option><option value="1">Up to 1</option><option value="2">Up to 2</option><option value="3" selected>Up to 3</option><option value="4">Up to 4</option><option value="5">Up to 5</option>
+                </select>
+              </label>
+            </div>
+            <canvas id="lab-canvas" tabindex="0" role="img" aria-label="Acoustic paths in a circular pool. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+            <div class="lab-key">
+              <span style="--ray:#54f8e4">Direct</span><span style="--ray:#56b9ff">Surface</span><span style="--ray:#ffbc63">Bottom</span><span style="--ray:#9f99ff">Wall</span><span style="--ray:#4a94ce">Multiple</span>
+            </div>
+            <div class="lab-geometry">
+              <span id="lab-count"></span><span class="lab-dims">5 m diameter · 1.3 m deep</span>
+              <button id="lab-home" title="Reset the view"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>Reset view</button>
+            </div>
+          </div>
+          <div id="lab-film" hidden>
+            <div class="lab-film-frame"><b>Source</b><canvas width="144" height="254" aria-label="Source video preview"></canvas></div>
+            <div class="lab-transfer">
+              <svg viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12h8l4-6 4 12 5-16 5 20 4-16 4 10 4-4h55m-7-6 8 6-8 6"/></svg>
+              <span id="lab-fcount"></span>
+              <div id="lab-tiles" aria-hidden="true"></div>
+              <span>Frames ready</span>
+            </div>
+            <div class="lab-film-frame"><b>Received</b><canvas width="144" height="254" aria-label="Simulated progressive recovery of the video"></canvas></div>
+          </div>
+          <div class="lab-player">
+            <button id="lab-play"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg><span>Play demo</span></button>
+            <div class="lab-seek">
+              <div><span id="lab-step">Ready</span><span id="lab-clock"></span></div>
+              <input type="range" min="0" max="1000" value="0" aria-label="Demonstration timeline">
+            </div>
+            <button id="lab-sound" aria-pressed="false" aria-label="Synthetic sound" title="Enable synthetic sound">
+              <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="lab-on" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="lab-off" d="m16 9 6 6m0-6-6 6"/></svg>
+              <span>Sound off</span>
+            </button>
+          </div>
+        </div>
+        <div class="lab-report">
+          <p class="lab-kicker"><span></span> Trial summary</p>
+          <div id="lab-p1" role="tabpanel" aria-labelledby="lab-t1" tabindex="0">
+            <h4><strong>5 / 7</strong> pool trials</h4>
+            <p>Five complete exchanges yielded a candidate distance. Two were rejected.</p>
+            <div class="lab-rows">
+              <div><b>Test setup</b><b>Reference</b><b>Mean estimate</b></div>
+              <div><span>Tank</span><span>0.360 m</span><strong>0.390 m</strong></div>
+              <div data-match="0.6"><span>Pool · equal</span><span>4.000 m</span><strong>4.029 m</strong></div>
+              <div data-match="1"><span>Pool · split</span><span>4.020 m</span><strong>3.950 m</strong></div>
+            </div>
+            <p class="lab-note">Uncalibrated estimates. Both transducers started at 0.6 m. One was lowered to 1.0 m, with 4 m horizontal spacing.</p>
+          </div>
+          <div id="lab-p2" role="tabpanel" aria-labelledby="lab-t2" tabindex="0" hidden>
+            <h4><strong>0%</strong> decoded BER</h4>
+            <p>No bit errors were observed in 10,240 information bits across ten valid frames.</p>
+            <div class="lab-rows">
+              <div><b>Test setup</b><b>Frames</b><b>Bit errors</b></div>
+              <div><span>Tank</span><span>5</span><strong>0 / 5,120</strong></div>
+              <div><span>Pool</span><span>5</span><strong>0 / 5,120</strong></div>
+              <div><span>Combined</span><span>10</span><strong>0 / 10,240</strong></div>
+            </div>
+            <p class="lab-note">These results cover the final decoder on recorded trials. The depth controls affect the illustration only.</p>
+          </div>
+          <div id="lab-p3" role="tabpanel" aria-labelledby="lab-t3" tabindex="0" hidden>
+            <h4><strong>24 / 24</strong> frames</h4>
+            <p>The receiver recovered the entire clip in one transmission. The recovered file matched the source byte for byte.</p>
+            <div class="lab-rows lab-video-rows">
+              <div><span>Clip length</span><strong>2.1 s</strong></div>
+              <div><span>Source resolution</span><strong>272 × 480</strong></div>
+              <div><span>Integrity check</span><strong>Passed</strong></div>
+            </div>
+            <p class="lab-note">The preview uses reduced-resolution stills. Its timeline is compressed to illustrate how frames become available during reception.</p>
+          </div>
+        </div>
+      </div>
+      <p class="lab-caption"><span id="lab-hint">Drag the pool to rotate the view.</span> Paths, timing and sound are simulated. Results summarize recorded tank and pool trials.</p>
+      <noscript>Enable JavaScript to use the interactive model and switch protocols.</noscript>
+    </div>
+  </article>
+    </section>
 
     <section class="section matrix-section" id="matrix">
       <div class="matrix-backdrop"></div>
