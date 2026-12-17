@@ -124,3 +124,27 @@
  #lab-fcount{font-size:15px}#lab-tiles{gap:2px}
 }
 @media(prefers-reduced-motion:reduce){#acoustic-lab button{transition:none}}
+
+/* Chinese labels and narrow-screen spacing */
+#acoustic-lab:lang(zh) h3{font-size:clamp(25px, min(7.5vw,3.1vw + 1rem),44px);line-height:1.3;letter-spacing:.01em}
+#acoustic-lab:lang(zh) :is(.eyebrow,.lab-kicker,#lab-count,.lab-film-frame b,#lab-hint,#lab-step,.lab-transfer){font-family:var(--sans)}
+#acoustic-lab:lang(zh) :is(.eyebrow,.lab-kicker){font-size:13px;letter-spacing:.12em}
+#acoustic-lab:lang(zh) .lab-report [role=tabpanel]>p{line-height:1.8;text-wrap:pretty}
+#acoustic-lab:lang(zh) .lab-key span{white-space:nowrap}
+#acoustic-lab:lang(zh) .lab-rows:not(.lab-video-rows)>div{grid-template-columns:1fr .95fr 1.28fr}
+#acoustic-lab:lang(zh) .lab-seek>div{white-space:nowrap}
+@media(max-width:570px){
+  #acoustic-lab:lang(zh) .lab-key{max-width:290px;align-self:center;column-gap:14px;font-size:12px}
+  #acoustic-lab:lang(zh) .lab-report h4{font-size:15px}
+  #acoustic-lab:lang(zh) .lab-report h4 strong{font-size:clamp(32px,10vw,42px)}
+  #acoustic-lab:lang(zh) .lab-film-frame b{font-size:12px}
+  #acoustic-lab:lang(zh) .lab-transfer{letter-spacing:0;font-size:11px}
+  #acoustic-lab:lang(zh) .lab-dims{display:inline;font-size:11px}
+  #acoustic-lab:lang(zh) .lab-geometry{gap:4px}
+  #acoustics:lang(zh) .acoustic-stat strong{font-size:clamp(22px,6.8vw,30px)}
+}
+@media(max-width:375px){
+  #acoustic-lab:lang(zh) .lab-dims{display:none}
+  #acoustic-lab:lang(zh) .lab-order select{max-width:91px}
+  #acoustic-lab:lang(zh) .lab-preset button{padding-inline:6px}
+}

@@ -889,6 +889,7 @@ html[lang="zh-CN"] .hero h1 span {
 .eyebrow,.cinematic-eyebrow,.brand-caption,.hero-bottom{line-height:1.65;letter-spacing:.1em}
 .auv-hero-panel small,.cinematic-meta,.footer-inner{overflow-wrap:anywhere}
 .hero-bottom{gap:16px;flex-wrap:wrap}
+#auv-platform .auv-hero-scene{max-width:100%}
 #auv-platform .auv-hero-panel{min-width:0}
 @media(max-width:560px){
  #auv-platform .auv-hero-scene{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto}
@@ -954,6 +955,8 @@ html[lang="zh-CN"] .hero h1 span {
 }
 </style>
 <link rel="stylesheet" href="assets/field-trials.css">
+<link rel="stylesheet" href="assets/acoustic-lab.css?v=2">
+<script defer src="assets/acoustic-lab.js?v=2"></script>
 </head>
 <body>
   <div class="scroll-progress" data-scroll-progress></div>
@@ -1059,29 +1062,129 @@ html[lang="zh-CN"] .hero h1 span {
   </div>
 </section>
 
-    <section class="section acoustic-section" id="acoustics"><video class="acoustic-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/acoustic-cooperation.mp4" type="video/mp4"></video>
+    <section class="section acoustic-section" id="acoustics">
+  <div class="acoustic-intro"><video class="acoustic-background" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="assets/acoustic-cooperation.mp4" type="video/mp4"></video>
   <div class="page-width">
     <div class="section-heading reveal">
-      <p class="eyebrow"><span class="eyebrow-line"></span> 03 / UNDERWATER ACOUSTICS</p>
+      <p class="eyebrow"><span class="eyebrow-line"></span> 03 / 通探一体</p>
       <h2>水下通信与定位<br><em>一体化能力</em></h2>
-      <p>同一声学链路承载通信与定位，为多 AUV 协同提供信息和位置支撑。</p>
+      <p>同一声学链路承载通信与定位，为多潜航器协同提供信息和位置支撑。</p>
     </div>
     <div class="acoustic-showcase">
       <aside class="acoustic-summary reveal" aria-label="实际海试结果">
         <h3>海试结果</h3>
-        <div class="acoustic-stat"><strong>1 km</strong><span>典型通信距离</span></div>
-        <div class="acoustic-stat"><strong>0.01%</strong><span>典型 BER</span></div>
+        <div class="acoustic-stat"><strong>1 千米</strong><span>典型通信距离</span></div>
+        <div class="acoustic-stat"><strong>0.01%</strong><span>典型误码率</span></div>
         <div class="acoustic-stat"><strong>≈9.8%</strong><span>定位相对误差</span></div>
         <div class="acoustic-status"><span class="status-dot"></span><div><b>定位算法</b><small>实验评估与持续优化中</small></div></div>
       </aside>
     </div>
+    <a class="button button-primary lab-launch" href="#acoustic-lab">体验三种水声协议 <span aria-hidden="true">↓</span></a>
     <div class="acoustic-workflow reveal" aria-label="主要链路">
       <div><small>01</small><strong>通信建链</strong><span>建立稳定可靠的水下通信链路</span></div><i aria-hidden="true">→</i>
       <div><small>02</small><strong>信息共享</strong><span>实现多方关键数据互通</span></div><i aria-hidden="true">→</i>
       <div><small>03</small><strong>协同定位</strong><span>融合多源信息获取相对位置</span></div><i aria-hidden="true">→</i>
-      <div><small>04</small><strong>多 AUV 协同</strong><span>支撑多 AUV 协同作业与任务执行</span></div>
+      <div><small>04</small><strong>多潜航器协同</strong><span>支撑多潜航器协同作业与任务执行</span></div>
     </div>
-  </div></section>
+  </div>
+  </div>
+  <article id="acoustic-lab" aria-labelledby="lab-title">
+    <div class="page-width">
+      <div class="lab-heading">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> 三维交互演示</p>
+          <h3 id="lab-title">水声通信与测距试验</h3></div>
+        <div class="lab-tabs" role="tablist" aria-label="水声试验协议">
+          <button id="lab-t1" role="tab" aria-selected="true" aria-controls="lab-p1"><small>01</small> 测距</button>
+          <button id="lab-t2" role="tab" aria-selected="false" aria-controls="lab-p2" tabindex="-1"><small>02</small> 通信</button>
+          <button id="lab-t3" role="tab" aria-selected="false" aria-controls="lab-p3" tabindex="-1"><small>03</small> 视频传输</button>
+        </div>
+      </div>
+      <div class="lab-console">
+        <div class="lab-stage">
+          <div id="lab-pool">
+            <div class="lab-line">
+              <div class="lab-preset" role="group" aria-label="换能器布放深度">
+                <button data-depth="0.6" aria-pressed="false">同深布放</button>
+                <button data-depth="1" aria-pressed="true">异深布放</button>
+              </div>
+              <label class="lab-order">反射次数
+                <select aria-label="单条声线最多反射次数">
+                  <option value="0">仅直达声</option><option value="1">最多 1 次</option><option value="2">最多 2 次</option><option value="3" selected>最多 3 次</option><option value="4">最多 4 次</option><option value="5">最多 5 次</option>
+                </select>
+              </label>
+            </div>
+            <canvas id="lab-canvas" tabindex="0" role="img" aria-label="圆形水池中的声线传播路径。拖动或按方向键旋转，双击或按键盘上的起始键复位。"></canvas>
+            <div class="lab-key">
+              <span style="--ray:#54f8e4">直达声</span><span style="--ray:#56b9ff">水面反射</span><span style="--ray:#ffbc63">池底反射</span><span style="--ray:#9f99ff">池壁反射</span><span style="--ray:#4a94ce">多次反射</span>
+            </div>
+            <div class="lab-geometry">
+              <span id="lab-count"></span><span class="lab-dims">池径 5 米 · 水深 1.3 米</span>
+              <button id="lab-home" title="恢复初始视角"><svg viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg>重置视角</button>
+            </div>
+          </div>
+          <div id="lab-film" hidden>
+            <div class="lab-film-frame"><b>发送画面</b><canvas width="144" height="254" aria-label="发送端视频预览"></canvas></div>
+            <div class="lab-transfer">
+              <svg viewBox="0 0 100 24" aria-hidden="true"><path d="M2 12h8l4-6 4 12 5-16 5 20 4-16 4 10 4-4h55m-7-6 8 6-8 6"/></svg>
+              <span id="lab-fcount"></span>
+              <div id="lab-tiles" aria-hidden="true"></div>
+              <span>已恢复帧数</span>
+            </div>
+            <div class="lab-film-frame"><b>接收画面</b><canvas width="144" height="254" aria-label="模拟接收端逐帧恢复视频"></canvas></div>
+          </div>
+          <div class="lab-player">
+            <button id="lab-play"><svg viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg><span>播放演示</span></button>
+            <div class="lab-seek">
+              <div><span id="lab-step">准备就绪</span><span id="lab-clock"></span></div>
+              <input type="range" min="0" max="1000" value="0" aria-label="演示进度">
+            </div>
+            <button id="lab-sound" aria-pressed="false" aria-label="合成提示音" title="开启合成提示音">
+              <svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path class="lab-on" d="M16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/><path class="lab-off" d="m16 9 6 6m0-6-6 6"/></svg>
+              <span>声音已关</span>
+            </button>
+          </div>
+        </div>
+        <div class="lab-report">
+          <p class="lab-kicker"><span></span> 试验结果汇总</p>
+          <div id="lab-p1" role="tabpanel" aria-labelledby="lab-t1" tabindex="0">
+            <h4><strong>5 / 7</strong> 轮获得候选距离</h4>
+            <p>水池同深试验共 2 轮，均得到候选距离。异深试验共 5 轮，其中 3 轮得到候选距离，2 轮拒判。</p>
+            <div class="lab-rows">
+              <div><b>试验条件</b><b>参考距离</b><b>平均候选距离</b></div>
+              <div><span>水箱</span><span>0.360 米</span><strong>0.390 米</strong></div>
+              <div data-match="0.6"><span>水池同深</span><span>4.000 米</span><strong>4.029 米</strong></div>
+              <div data-match="1"><span>水池异深</span><span>4.020 米</span><strong>3.950 米</strong></div>
+            </div>
+            <p class="lab-note">候选距离尚未标定。两端水平间距为 4 米，起初均位于水下 0.6 米，随后一端下沉至 1 米。异深组按斜距计算参考值。</p>
+          </div>
+          <div id="lab-p2" role="tabpanel" aria-labelledby="lab-t2" tabindex="0" hidden>
+            <h4><strong>0%</strong> 译码后误码率</h4>
+            <p>共复测 10 个有效帧，合计 10,240 个信息位，译码后未发现误码。</p>
+            <div class="lab-rows">
+              <div><b>试验条件</b><b>有效帧数</b><b>误码数 / 总位数</b></div>
+              <div><span>水箱</span><span>5</span><strong>0 / 5,120</strong></div>
+              <div><span>水池</span><span>5</span><strong>0 / 5,120</strong></div>
+              <div><span>合计</span><span>10</span><strong>0 / 10,240</strong></div>
+            </div>
+            <p class="lab-note">仅统计最终版算法对历史录波的复测结果。切换布放深度只改变声线示意图。</p>
+          </div>
+          <div id="lab-p3" role="tabpanel" aria-labelledby="lab-t3" tabindex="0" hidden>
+            <h4><strong>24 / 24</strong> 帧全部恢复</h4>
+            <p>发送端只发送了一遍，接收端就恢复了完整视频。经逐字节比对，接收文件与发送文件一致。</p>
+            <div class="lab-rows lab-video-rows">
+              <div><span>原片时长</span><strong>2.1 秒</strong></div>
+              <div><span>原片分辨率</span><strong>272 × 480</strong></div>
+              <div><span>文件完整性校验</span><strong>通过</strong></div>
+            </div>
+            <p class="lab-note">演示采用低分辨率画面，压缩了传输时间，展示接收端边接收、边恢复画面的过程。</p>
+          </div>
+        </div>
+      </div>
+      <p class="lab-caption"><span id="lab-hint">拖动水池可旋转视角。</span> 声线、演示时序和声音均为模拟。汇总数据来自水箱和水池试验。</p>
+      <noscript>请启用浏览器脚本功能，以操作三维模型并切换协议。</noscript>
+    </div>
+  </article>
+    </section>
 
     <section class="section matrix-section" id="matrix">
       <div class="matrix-backdrop"></div>

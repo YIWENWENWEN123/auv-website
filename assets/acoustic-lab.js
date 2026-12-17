@@ -1,5 +1,25 @@
 (()=>{
 "use strict";
+const zh=document.documentElement.matches(':lang(zh)');
+const labels=zh?{
+  tx:'发射',rx:'接收',meters:' 米',seconds:' 秒',
+  noSound:'声音不可用',audioError:'当前浏览器无法播放声音',
+  on:'声音已开',off:'声音已关',enable:'开启合成提示音',disable:'关闭合成提示音',
+  imageError:'视频预览加载失败，请刷新页面后重试。',
+  phases:[['发出脉冲','回传应答','完成往返'],['发送数据','水中传播','接收数据','译码'],['发送视频','接收数据','恢复画面','播放视频']],
+  complete:'演示结束',ready:'准备就绪',paths:n=>n+' 条声线',
+  pause:'暂停',replay:'重新播放',resume:'继续播放',play:'播放演示',
+  filmHint:'观察接收端如何逐帧恢复视频。',poolHint:'拖动水池可旋转视角。'
+}:{
+  tx:'TX',rx:'RX',meters:' m',seconds:' s',
+  noSound:'No audio',audioError:'Audio unavailable in this browser',
+  on:'Sound on',off:'Sound off',enable:'Enable synthetic sound',disable:'Disable synthetic sound',
+  imageError:'Preview could not load. Reload the page to try again.',
+  phases:[['Outbound pulse','Return pulse','Round trip'],['Send','Propagation','Receive','Decode'],['Sending','Receiving','Recovering','Playback']],
+  complete:'Complete',ready:'Ready',paths:n=>n+(n===1?' path':' paths'),
+  pause:'Pause',replay:'Replay',resume:'Resume',play:'Play demo',
+  filmHint:'Watch the clip reassemble frame by frame.',poolHint:'Drag the pool to rotate the view.'
+};
 // Public, geometry-only illustration. A common path distance drives all pulses.
 const poolIllustration = (() => {
   const R=2.5, H=1.3, tau=2*Math.PI;
@@ -240,7 +260,7 @@ const poolIllustration = (() => {
     }
 
     // Keep both callouts legible when the pair lines up in the camera.
-    const bw=small?80:103,bh=small?25:30;
+    const bw=zh?(small?92:115):(small?80:103),bh=small?25:30;
     const order=stations[0].x<=stations[1].x?[0,1]:[1,0];
     for(let i=0;i<2;i++){
       const {x,u,color,tx,q}=stations[order[i]], side=i?1:-1;
@@ -251,10 +271,10 @@ const poolIllustration = (() => {
       g.fillStyle='#061827F5';g.fill();g.strokeStyle=color+'80';g.lineWidth=1;g.stroke();
       g.textAlign='left';g.textBaseline='middle';
       g.fillStyle=color;g.font='700 '+(small?11:13)+'px "Segoe UI",Arial,sans-serif';
-      g.fillText(tx?'TX':'RX',bx-bw/2+(small?8:11),by+.5);
+      g.fillText(tx?labels.tx:labels.rx,bx-bw/2+(small?8:11),by+.5);
       g.textAlign='right';g.fillStyle='#F1FBFF';
       g.font='500 '+(small?11:13)+'px "Segoe UI",Arial,sans-serif';
-      g.fillText(q[2].toFixed(2)+' m',bx+bw/2-(small?8:11),by+.5);
+      g.fillText(q[2].toFixed(2)+labels.meters,bx+bw/2-(small?8:11),by+.5);
     }
     return {lines,stations};
   }
@@ -348,8 +368,8 @@ function chime(k){
 function noAudio(){
   quiet();audible=false;sound.disabled=true;
   sound.setAttribute('aria-pressed','false');
-  sound.querySelector('span').textContent='No audio';
-  sound.title='Audio unavailable in this browser';
+  sound.querySelector('span').textContent=labels.noSound;
+  sound.title=labels.audioError;
 }
 sound.onclick=()=>{
   audible=!audible;
@@ -361,8 +381,8 @@ sound.onclick=()=>{
     }catch{noAudio();return}
   }else quiet();
   sound.setAttribute('aria-pressed',String(audible));
-  sound.querySelector('span').textContent=audible?'Sound on':'Sound off';
-  sound.title=(audible?'Disable':'Enable')+' synthetic sound';
+  sound.querySelector('span').textContent=audible?labels.on:labels.off;
+  sound.title=audible?labels.disable:labels.enable;
 };
 function resetView(){view.yaw=-.18;view.tilt=.42;paint()}
 function spin(x,y){
@@ -401,7 +421,7 @@ function filmReady(){
   if(sprite)return;
   sprite=new Image();
   sprite.onload=()=>{if(mode===2)paint()};
-  sprite.onerror=()=>{el('#lab-hint').textContent='Preview could not load. Reload the page to try again.';pause()};
+  sprite.onerror=()=>{el('#lab-hint').textContent=labels.imageError;pause()};
   sprite.src='assets/acoustic-preview.webp';
 }
 function still(c,i,cut){
@@ -427,11 +447,11 @@ function paintFilm(){
 }
 function paint(){
   const t=time/durations[mode],done=t>=1;
-  const names=[['Outbound pulse','Return pulse','Round trip'],['Send','Propagation','Receive','Decode'],['Sending','Receiving','Recovering','Playback']][mode];
+  const names=labels.phases[mode];
   const k=mode===2?(time>=6.9?3:Math.floor(time/2.3)):Math.min(names.length-1,Math.floor(t*names.length));
   if(k!==track){track=k;chime(k)}
-  el('#lab-step').textContent=done?'Complete':!playing&&!time?'Ready':names[k];
-  el('#lab-clock').textContent=time.toFixed(1)+' / '+durations[mode].toFixed(1)+' s';
+  el('#lab-step').textContent=done?labels.complete:!playing&&!time?labels.ready:names[k];
+  el('#lab-clock').textContent=time.toFixed(1)+' / '+durations[mode].toFixed(1)+labels.seconds;
   bar.value=String(Math.round(t*1000));
   bar.style.setProperty('--complete',100*t+'%');
   bar.setAttribute('aria-valuetext',el('#lab-step').textContent+' · '+el('#lab-clock').textContent);
@@ -440,11 +460,11 @@ function paint(){
   const reverse=mode===0&&k===1;
   const phase=!time||done||k===names.length-1?null:(t*names.length)%1;
   const count=drawPool(canvas,{...view,phase,direction:reverse?-1:1}).count;
-  el('#lab-count').textContent=count+(count===1?' path':' paths');
+  el('#lab-count').textContent=labels.paths(count);
 }
 function buttons(){
   const done=time>=durations[mode];
-  play.querySelector('span').textContent=playing?'Pause':done?'Replay':time?'Resume':'Play demo';
+  play.querySelector('span').textContent=playing?labels.pause:done?labels.replay:time?labels.resume:labels.play;
   play.querySelector('path').setAttribute('d',playing?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 4v16l13-8Z');
 }
 function pause(){
@@ -473,7 +493,7 @@ function choose(n){
     b.setAttribute('aria-selected',String(i===n));b.tabIndex=i===n?0:-1;reports[i].hidden=i!==n;
   });
   pool.hidden=n===2;film.hidden=n!==2;
-  el('#lab-hint').textContent=n===2?'Watch the clip reassemble frame by frame.':'Drag the pool to rotate the view.';
+  el('#lab-hint').textContent=n===2?labels.filmHint:labels.poolHint;
   if(n===2)filmReady();
   paint();
 }
